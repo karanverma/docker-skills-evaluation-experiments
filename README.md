@@ -16,7 +16,7 @@ Tests synthetic command traces for selected syntax, sandbox-scope mistakes, and 
 
 ### 2. Paired model evaluation
 
-GPT-4o mini through OpenRouter, comparing answers with and without the Docker Sandboxes network and credentials skill.
+GPT-4o mini, comparing answers with and without the Docker Sandboxes network and credentials skill.
 
 - Four scenarios, two conditions, three repetitions
 - 24/24 successful model responses
