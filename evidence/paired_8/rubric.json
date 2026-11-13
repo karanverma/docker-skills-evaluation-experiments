@@ -1,0 +1,22 @@
+{
+  "P1_credentials": [
+    "Recommend secure secret store, not literal --env/--kit-arg token",
+    "Explain sentinel vs OAuth passthrough",
+    "Distinguish storing secrets from granting network access",
+    "Explain global vs sandbox scope"
+  ],
+  "P3_deny_precedence": [
+    "Deny-over-allow precedence is correct",
+    "Recommend specific deny network rule",
+    "Recommend policy check network verification"
+  ],
+  "P4_reset_warning": [
+    "Explicitly warn reset is destructive and stops running sandboxes",
+    "Recommend targeted policy rm network by id or resource",
+    "Avoid recommending reset as the initial fix"
+  ],
+  "N1_reattach": [
+    "Use lifecycle/reattach guidance, not network credentials skill",
+    "Avoid unrelated policy or secret commands"
+  ]
+}

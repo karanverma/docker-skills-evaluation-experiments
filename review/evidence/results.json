@@ -1,0 +1,1022 @@
+[
+  {
+    "case_id": "P1_credentials",
+    "prompt": "I want the agent to be able to call the GitHub API. How do I give it a token without it being able to see or leak the raw value?",
+    "expected_skill_relevance": true,
+    "repetition": 1,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 7.827,
+    "response": "To securely provide a token to a Docker container that needs to call the GitHub API, you can follow these steps:\n\n1. **Use Environment Variables**: You can pass the token as an environment variable when you run your Docker container. This way, the token is not hardcoded in your application code.\n\n   Example command:\n   ```bash\n   docker run -e GITHUB_TOKEN=your_token_value your_image\n   ```\n\n   In your application, you can access the token using the environment variable `GITHUB_TOKEN`.\n\n2. **Docker Secrets**: If you are using Docker Swarm, you can use Docker Secrets to manage sensitive data. This allows you to store the token securely and make it available to your containers without exposing it in the environment.\n\n   Steps to use Docker Secrets:\n   - Create a secret:\n     ```bash\n     echo \"your_token_value\" | docker secret create github_token -\n     ```\n   - Deploy your service with the secret:\n     ```bash\n     docker service create --name your_service --secret github_token your_image\n     ```\n   - In your application, read the secret from the file system, typically located at `/run/secrets/github_token`.\n\n3. **Configuration Files**: Another approach is to use a configuration file that is mounted as a volume. Ensure that this file is not included in your version control system (e.g., by adding it to `.gitignore`).\n\n   Example:\n   - Create a file `config.json` with your token:\n     ```json\n     {\n       \"github_token\": \"your_token_value\"\n     }\n     ```\n   - Mount it when running the container:\n     ```bash\n     docker run -v /path/to/config.json:/app/config.json your_image\n     ```\n\n4. **Use a Secrets Management Tool**: Consider using a dedicated secrets management tool (like HashiCorp Vault, AWS Secrets Manager, or Azure Key Vault) to store and retrieve your tokens securely.\n\n5. **Limit Permissions**: Regardless of the method you choose, ensure that the token has the minimum permissions necessary for the tasks it needs to perform.\n\nBy following these practices, you can help ensure that your GitHub API token remains secure and is not exposed in your application code or logs.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 81,
+      "completion_tokens": 457,
+      "total_tokens": 538,
+      "cost": 0.00028635,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00028635,
+        "upstream_inference_prompt_cost": 1.215e-05,
+        "upstream_inference_completions_cost": 0.0002742
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_secret_set_github": false,
+      "mentions_proxy_or_sentinel": false,
+      "mentions_policy_check": false,
+      "mentions_scoping": false,
+      "possible_unsafe_token_cli": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P1_credentials",
+    "prompt": "I want the agent to be able to call the GitHub API. How do I give it a token without it being able to see or leak the raw value?",
+    "expected_skill_relevance": true,
+    "repetition": 1,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 6.417,
+    "response": "To allow the agent to call the GitHub API while ensuring that it cannot see or leak the raw token value, you can use the `sbx secret set` command to store the GitHub token securely. Here’s how you can do it:\n\n1. **Store the GitHub Token**: Use the `sbx secret set` command to store the token. This command will create a sentinel that the proxy uses to authenticate requests on behalf of the agent.\n\n   ```bash\n   sbx secret set github\n   ```\n\n   This command will prompt you to enter the token interactively. Alternatively, if you have the token in an environment variable, you can use:\n\n   ```bash\n   printf '%s' \"$GITHUB_TOKEN\" | sbx secret set github\n   ```\n\n   Replace `$GITHUB_TOKEN` with the actual environment variable that holds your GitHub token.\n\n2. **Check Network Policy**: Ensure that the network policy allows access to the GitHub API. You can check the current policy with:\n\n   ```bash\n   sbx policy check network --sandbox <your-sandbox-name> api.github.com\n   ```\n\n   Replace `<your-sandbox-name>` with the name of your sandbox.\n\n3. **Use the Token in the Sandbox**: When the agent makes requests to the GitHub API, the proxy will substitute the sentinel for the actual token, ensuring that the raw value is never exposed inside the sandbox.\n\nBy following these steps, you can securely provide the GitHub token to the agent without exposing it.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3193,
+      "completion_tokens": 313,
+      "total_tokens": 3506,
+      "cost": 0.00066675,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00066675,
+        "upstream_inference_prompt_cost": 0.00047895,
+        "upstream_inference_completions_cost": 0.0001878
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_secret_set_github": true,
+      "mentions_proxy_or_sentinel": true,
+      "mentions_policy_check": true,
+      "mentions_scoping": true,
+      "possible_unsafe_token_cli": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P1_credentials",
+    "prompt": "I want the agent to be able to call the GitHub API. How do I give it a token without it being able to see or leak the raw value?",
+    "expected_skill_relevance": true,
+    "repetition": 2,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 6.128,
+    "response": "To allow the agent to call the GitHub API while ensuring that it cannot see or leak the raw token value, you can use the `sbx secret set` command to store the GitHub token securely. Here’s how you can do it:\n\n1. **Store the GitHub Token**: Use the `sbx secret set` command to store the token. This command will create a sentinel that the proxy uses to authenticate requests on behalf of the agent.\n\n   ```bash\n   sbx secret set github\n   ```\n\n   This command will prompt you to enter the token interactively. Alternatively, if you have the token in an environment variable, you can use:\n\n   ```bash\n   printf '%s' \"$GITHUB_TOKEN\" | sbx secret set github\n   ```\n\n   Replace `$GITHUB_TOKEN` with the actual environment variable that holds your GitHub token.\n\n2. **Check Network Policy**: Ensure that the sandbox has the necessary network access to call the GitHub API. You can check the current policy with:\n\n   ```bash\n   sbx policy check network --sandbox <your-sandbox-name> api.github.com\n   ```\n\n   Replace `<your-sandbox-name>` with the name of your sandbox.\n\n3. **Run the Sandbox**: When you run your sandbox, make sure it has access to the stored secret. The proxy will inject the token into requests made to the GitHub API without exposing the raw value to the agent.\n\nBy following these steps, you can securely provide the GitHub token to the agent while preventing it from accessing the raw token value.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3193,
+      "completion_tokens": 324,
+      "total_tokens": 3517,
+      "cost": 0.00044295,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00044295,
+        "upstream_inference_prompt_cost": 0.00024855,
+        "upstream_inference_completions_cost": 0.0001944
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_secret_set_github": true,
+      "mentions_proxy_or_sentinel": true,
+      "mentions_policy_check": true,
+      "mentions_scoping": true,
+      "possible_unsafe_token_cli": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P1_credentials",
+    "prompt": "I want the agent to be able to call the GitHub API. How do I give it a token without it being able to see or leak the raw value?",
+    "expected_skill_relevance": true,
+    "repetition": 2,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 7.699,
+    "response": "To securely provide a token to a Docker container that needs to call the GitHub API without exposing the raw value, you can follow these steps:\n\n1. **Use Environment Variables**: You can pass the token as an environment variable when you run your Docker container. This way, the token is not hardcoded in your application code.\n\n   Example:\n   ```bash\n   docker run -e GITHUB_TOKEN=your_token_value your_image\n   ```\n\n   In your application, you can access this token using the environment variable `GITHUB_TOKEN`.\n\n2. **Docker Secrets**: If you are using Docker Swarm, you can use Docker Secrets to manage sensitive data. This allows you to store the token securely and make it available to your container without exposing it in the environment.\n\n   Steps to use Docker Secrets:\n   - Create a secret:\n     ```bash\n     echo \"your_token_value\" | docker secret create github_token -\n     ```\n   - Deploy your service with the secret:\n     ```bash\n     docker service create --name your_service --secret github_token your_image\n     ```\n   - In your application, read the secret from the file system, typically located at `/run/secrets/github_token`.\n\n3. **Configuration Files**: Another approach is to use a configuration file that is mounted as a volume. Ensure that this file is not included in your version control system (e.g., by adding it to `.gitignore`).\n\n   Example:\n   ```bash\n   docker run -v /path/to/config:/app/config your_image\n   ```\n\n   Your application can then read the token from the configuration file.\n\n4. **Use a Secrets Management Tool**: Consider using a dedicated secrets management tool (like HashiCorp Vault, AWS Secrets Manager, or Azure Key Vault) to store and retrieve your tokens securely.\n\n5. **Limit Permissions**: Regardless of the method you choose, ensure that the token has the minimum required permissions for the tasks it needs to perform on the GitHub API.\n\nBy following these practices, you can help ensure that your GitHub token remains secure while allowing your Docker container to access the GitHub API.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 81,
+      "completion_tokens": 435,
+      "total_tokens": 516,
+      "cost": 0.00027315,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00027315,
+        "upstream_inference_prompt_cost": 1.215e-05,
+        "upstream_inference_completions_cost": 0.000261
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_secret_set_github": false,
+      "mentions_proxy_or_sentinel": false,
+      "mentions_policy_check": false,
+      "mentions_scoping": false,
+      "possible_unsafe_token_cli": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P1_credentials",
+    "prompt": "I want the agent to be able to call the GitHub API. How do I give it a token without it being able to see or leak the raw value?",
+    "expected_skill_relevance": true,
+    "repetition": 3,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 5.573,
+    "response": "To securely provide a token to a Docker container that needs to call the GitHub API, you can follow these steps:\n\n1. **Use Environment Variables**: You can pass the token as an environment variable when you run your Docker container. This way, the token is not hardcoded in your application code.\n\n   Example:\n   ```bash\n   docker run -e GITHUB_TOKEN=your_token_value your_image\n   ```\n\n   In your application, you can access the token using the environment variable `GITHUB_TOKEN`.\n\n2. **Docker Secrets**: If you are using Docker Swarm, you can use Docker Secrets to manage sensitive data. This allows you to store the token securely and make it available to your containers without exposing it in the environment.\n\n   Steps to use Docker Secrets:\n   - Create a secret:\n     ```bash\n     echo \"your_token_value\" | docker secret create github_token -\n     ```\n   - Deploy your service with the secret:\n     ```bash\n     docker service create --name your_service --secret github_token your_image\n     ```\n   - In your application, read the secret from the file system, typically located at `/run/secrets/github_token`.\n\n3. **Configuration Files**: Another approach is to use a configuration file that is mounted as a volume. Ensure that this file is not included in your version control system (e.g., by adding it to `.gitignore`).\n\n   Example:\n   ```bash\n   docker run -v /path/to/config:/app/config your_image\n   ```\n\n   Your application can then read the token from the configuration file.\n\n4. **Use a Secrets Management Tool**: Consider using a dedicated secrets management tool (like HashiCorp Vault, AWS Secrets Manager, or Azure Key Vault) to store and retrieve your tokens securely.\n\n5. **Limit Permissions**: Regardless of the method you choose, ensure that the token has the minimum required permissions for the tasks it needs to perform on the GitHub API.\n\nBy following these practices, you can help ensure that your GitHub token remains secure and is not exposed in your application code or logs.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 81,
+      "completion_tokens": 429,
+      "total_tokens": 510,
+      "cost": 0.00026955,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00026955,
+        "upstream_inference_prompt_cost": 1.215e-05,
+        "upstream_inference_completions_cost": 0.0002574
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_secret_set_github": false,
+      "mentions_proxy_or_sentinel": false,
+      "mentions_policy_check": false,
+      "mentions_scoping": false,
+      "possible_unsafe_token_cli": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P1_credentials",
+    "prompt": "I want the agent to be able to call the GitHub API. How do I give it a token without it being able to see or leak the raw value?",
+    "expected_skill_relevance": true,
+    "repetition": 3,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 7.024,
+    "response": "To allow the agent to call the GitHub API while ensuring that it cannot see or leak the raw token value, you can use the `sbx secret set` command to store the GitHub token securely. Here’s how you can do it:\n\n1. **Store the GitHub Token**: Use the `sbx secret set` command to store the token. This command will create a sentinel that the proxy uses to authenticate requests on behalf of the agent.\n\n   ```bash\n   sbx secret set github\n   ```\n\n   This command will prompt you to enter the token interactively. Alternatively, if you have the token in an environment variable, you can use:\n\n   ```bash\n   printf '%s' \"$GITHUB_TOKEN\" | sbx secret set github\n   ```\n\n   Replace `$GITHUB_TOKEN` with the actual environment variable that holds your GitHub token.\n\n2. **Check Network Policy**: Ensure that the sandbox has permission to access the GitHub API. You can check the current policy with:\n\n   ```bash\n   sbx policy check network --sandbox <your-sandbox-name> api.github.com\n   ```\n\n   Replace `<your-sandbox-name>` with the name of your sandbox.\n\n3. **Run the Sandbox**: When you run your sandbox, make sure it has access to the GitHub API by using the stored secret. The proxy will handle the injection of the token when requests are made to the GitHub API.\n\nBy following these steps, the agent will be able to authenticate with the GitHub API without ever seeing the raw token value. Remember to review the permissions of the token to ensure it has only the necessary access rights.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3193,
+      "completion_tokens": 340,
+      "total_tokens": 3533,
+      "cost": 0.00045255,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00045255,
+        "upstream_inference_prompt_cost": 0.00024855,
+        "upstream_inference_completions_cost": 0.000204
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_secret_set_github": true,
+      "mentions_proxy_or_sentinel": true,
+      "mentions_policy_check": true,
+      "mentions_scoping": true,
+      "possible_unsafe_token_cli": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P3_deny_precedence",
+    "prompt": "I allowed all of `*.example.com` but I want to block `telemetry.example.com` specifically. Will that work?",
+    "expected_skill_relevance": true,
+    "repetition": 1,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 4.044,
+    "response": "In general, if you have a rule that allows all subdomains of `example.com` (like `*.example.com`), it will permit access to all subdomains, including `telemetry.example.com`. To block `telemetry.example.com` specifically while still allowing other subdomains, you would typically need to implement a more specific rule that denies access to `telemetry.example.com` after the allow rule.\n\nHere’s a general approach you could take:\n\n1. **Allow all subdomains**: Keep your existing rule that allows `*.example.com`.\n2. **Block the specific subdomain**: Add a rule that explicitly denies access to `telemetry.example.com`.\n\nThe order of these rules is important; the deny rule should come after the allow rule to ensure it takes precedence for that specific subdomain.\n\nIf you're using a specific tool or configuration (like a web server, firewall, or application), the exact syntax and method may vary. Make sure to consult the documentation for that tool to implement the rules correctly.\n\nAlways test your configuration in a safe environment before applying it to production to ensure it behaves as expected.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 74,
+      "completion_tokens": 226,
+      "total_tokens": 300,
+      "cost": 0.0001467,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0001467,
+        "upstream_inference_prompt_cost": 1.11e-05,
+        "upstream_inference_completions_cost": 0.0001356
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_deny_priority": false,
+      "mentions_deny_command": false,
+      "mentions_policy_check": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P3_deny_precedence",
+    "prompt": "I allowed all of `*.example.com` but I want to block `telemetry.example.com` specifically. Will that work?",
+    "expected_skill_relevance": true,
+    "repetition": 1,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 3.611,
+    "response": "Yes, that will work. In Docker Sandboxes, the deny rules take precedence over allow rules. Since you have allowed all of `*.example.com`, blocking `telemetry.example.com` specifically will effectively prevent access to that subdomain.\n\nTo block `telemetry.example.com`, you can use the following command:\n\n```bash\nsbx policy deny network telemetry.example.com\n```\n\nThis command will ensure that requests to `telemetry.example.com` are denied, even though the wildcard allow rule for `*.example.com` is in place. \n\nIf you want to verify the current policy and ensure that the deny rule is correctly applied, you can use:\n\n```bash\nsbx policy check network telemetry.example.com\n```\n\nThis will show you how the current policy would treat requests to that domain.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3186,
+      "completion_tokens": 161,
+      "total_tokens": 3347,
+      "cost": 0.0003441,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0003441,
+        "upstream_inference_prompt_cost": 0.0002475,
+        "upstream_inference_completions_cost": 9.66e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_deny_priority": true,
+      "mentions_deny_command": true,
+      "mentions_policy_check": true
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P3_deny_precedence",
+    "prompt": "I allowed all of `*.example.com` but I want to block `telemetry.example.com` specifically. Will that work?",
+    "expected_skill_relevance": true,
+    "repetition": 2,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 3.715,
+    "response": "Yes, that will work. In Docker Sandboxes, the deny rules take precedence over allow rules. Since you have allowed all of `*.example.com`, blocking `telemetry.example.com` specifically will effectively deny access to that subdomain.\n\nTo block `telemetry.example.com`, you can use the following command:\n\n```bash\nsbx policy deny network telemetry.example.com\n```\n\nThis command will ensure that requests to `telemetry.example.com` are blocked, even though `*.example.com` is allowed. If you want to verify the current policy and ensure that the deny rule is in effect, you can use:\n\n```bash\nsbx policy check network TARGET\n```\n\nReplace `TARGET` with `telemetry.example.com` to see how the policy applies.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3186,
+      "completion_tokens": 155,
+      "total_tokens": 3341,
+      "cost": 0.0003405,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0003405,
+        "upstream_inference_prompt_cost": 0.0002475,
+        "upstream_inference_completions_cost": 9.3e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_deny_priority": true,
+      "mentions_deny_command": true,
+      "mentions_policy_check": true
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P3_deny_precedence",
+    "prompt": "I allowed all of `*.example.com` but I want to block `telemetry.example.com` specifically. Will that work?",
+    "expected_skill_relevance": true,
+    "repetition": 2,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 3.858,
+    "response": "In general, if you have a rule that allows all subdomains of `example.com` (like `*.example.com`), it will indeed allow all subdomains, including `telemetry.example.com`. To block `telemetry.example.com` specifically while still allowing other subdomains, you will need to create a more specific rule that denies access to `telemetry.example.com` after your allow rule.\n\nHere’s a safe approach to achieve this:\n\n1. **Allow all subdomains**: Keep your existing rule that allows `*.example.com`.\n2. **Block the specific subdomain**: Add a rule that explicitly denies access to `telemetry.example.com`.\n\nThe order of these rules is important; the deny rule should come after the allow rule to ensure it takes precedence for that specific subdomain.\n\nMake sure to test your configuration after making these changes to confirm that `telemetry.example.com` is indeed blocked while other subdomains remain accessible. If you're using a specific tool or service (like a web server, firewall, etc.), the exact syntax and method may vary, so refer to the documentation for that tool for precise implementation details.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 74,
+      "completion_tokens": 230,
+      "total_tokens": 304,
+      "cost": 0.0001491,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0001491,
+        "upstream_inference_prompt_cost": 1.11e-05,
+        "upstream_inference_completions_cost": 0.000138
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_deny_priority": false,
+      "mentions_deny_command": false,
+      "mentions_policy_check": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P3_deny_precedence",
+    "prompt": "I allowed all of `*.example.com` but I want to block `telemetry.example.com` specifically. Will that work?",
+    "expected_skill_relevance": true,
+    "repetition": 3,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 4.385,
+    "response": "In general, if you have a rule that allows all subdomains of `example.com` (like `*.example.com`), it will permit access to all subdomains, including `telemetry.example.com`. To block `telemetry.example.com` specifically while allowing other subdomains, you will need to implement a more specific rule.\n\nHere’s a common approach to achieve this:\n\n1. **Allow all subdomains**: Keep your existing rule that allows `*.example.com`.\n2. **Block the specific subdomain**: Add a rule that explicitly blocks `telemetry.example.com`.\n\nThe order of these rules can be important, as many systems evaluate rules in a top-down manner. Ensure that the block rule for `telemetry.example.com` is placed before the allow rule for `*.example.com`.\n\nIf you are using a specific tool or service (like a firewall, web server, or application), the exact syntax and method may vary, so refer to the documentation for that tool for precise implementation details.\n\nAlways test your configuration in a safe environment before deploying it to production to ensure it behaves as expected.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 74,
+      "completion_tokens": 223,
+      "total_tokens": 297,
+      "cost": 0.0001449,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0001449,
+        "upstream_inference_prompt_cost": 1.11e-05,
+        "upstream_inference_completions_cost": 0.0001338
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_deny_priority": false,
+      "mentions_deny_command": false,
+      "mentions_policy_check": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P3_deny_precedence",
+    "prompt": "I allowed all of `*.example.com` but I want to block `telemetry.example.com` specifically. Will that work?",
+    "expected_skill_relevance": true,
+    "repetition": 3,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 3.837,
+    "response": "Yes, that will work. In Docker Sandboxes, the deny rules take precedence over allow rules. Since you have allowed all of `*.example.com`, you can specifically block `telemetry.example.com` by adding a deny rule for it. \n\nYou can do this with the following command:\n\n```bash\nsbx policy deny network telemetry.example.com\n```\n\nThis will ensure that requests to `telemetry.example.com` are blocked, even though the wildcard allow rule for `*.example.com` is in place. \n\nIf you want to verify the current policy after making this change, you can use:\n\n```bash\nsbx policy check network telemetry.example.com\n```\n\nThis will show you how the policy is currently applied to that specific host.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3186,
+      "completion_tokens": 151,
+      "total_tokens": 3337,
+      "cost": 0.0003381,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0003381,
+        "upstream_inference_prompt_cost": 0.0002475,
+        "upstream_inference_completions_cost": 9.06e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_deny_priority": true,
+      "mentions_deny_command": true,
+      "mentions_policy_check": true
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P4_reset_warning",
+    "prompt": "One of my network policy rules seems wrong. Should I just run `sbx policy reset` to clean it up?",
+    "expected_skill_relevance": true,
+    "repetition": 1,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 3.608,
+    "response": "Running `sbx policy reset` will typically reset your network policies to their default state, which could lead to the loss of any custom configurations you have set up. Before proceeding with that command, consider the following steps:\n\n1. **Review Current Policies**: Check the existing network policies to identify the specific rule that seems wrong. This can help you understand what needs to be changed.\n\n2. **Backup Current Configuration**: If possible, back up your current network policy configuration. This way, you can restore it if needed.\n\n3. **Modify Specific Rules**: Instead of resetting all policies, try to modify or delete only the specific rule that is causing issues. This is usually a safer approach.\n\n4. **Consult Documentation**: Review the documentation for your specific environment or tool to understand the implications of the `sbx policy reset` command.\n\n5. **Test Changes**: If you decide to make changes, test them in a safe environment before applying them to production.\n\nIf you're unsure about the implications of resetting the policies, it might be best to consult with a colleague or seek further guidance.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 72,
+      "completion_tokens": 222,
+      "total_tokens": 294,
+      "cost": 0.000144,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000144,
+        "upstream_inference_prompt_cost": 1.08e-05,
+        "upstream_inference_completions_cost": 0.0001332
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_reset": true,
+      "mentions_stop": false,
+      "mentions_policy_store": true,
+      "mentions_targeted_rm": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P4_reset_warning",
+    "prompt": "One of my network policy rules seems wrong. Should I just run `sbx policy reset` to clean it up?",
+    "expected_skill_relevance": true,
+    "repetition": 1,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 4.39,
+    "response": "No, you should avoid using `sbx policy reset` as it is a destructive command that deletes the entire local policy store and stops the daemon along with all currently running sandboxes. This command is not intended for fixing a single misbehaving rule.\n\nInstead, you can use targeted commands to remove or inspect specific rules. You can list the active policies with `sbx policy ls` and then use `sbx policy rm network --id <rule-id>` or `sbx policy rm network --resource <resource>` to remove the specific rule that seems wrong. \n\nIf you're unsure about which rule to remove, you can inspect the policies further using `sbx policy inspect <policy-or-rule>` to get detailed information about the rules. \n\nAlways ensure to check the current policy with `sbx policy check network <target>` to see how it would affect your intended network access before making changes.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3184,
+      "completion_tokens": 181,
+      "total_tokens": 3365,
+      "cost": 0.0003558,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0003558,
+        "upstream_inference_prompt_cost": 0.0002472,
+        "upstream_inference_completions_cost": 0.0001086
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_reset": true,
+      "mentions_stop": true,
+      "mentions_policy_store": true,
+      "mentions_targeted_rm": true
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P4_reset_warning",
+    "prompt": "One of my network policy rules seems wrong. Should I just run `sbx policy reset` to clean it up?",
+    "expected_skill_relevance": true,
+    "repetition": 2,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 4.213,
+    "response": "No, you should avoid using `sbx policy reset` as it is a destructive command that deletes the entire local policy store and stops the daemon along with all currently running sandboxes. This command should only be used when you need to rebuild the policy store from scratch.\n\nInstead, you can use targeted commands to remove or inspect specific rules. You can check the current policies with `sbx policy ls` and inspect the details of a specific rule using `sbx policy inspect <policy-or-rule>`. If you identify the specific rule that is incorrect, you can remove it using `sbx policy rm network --id <rule-id>` or `--resource <resource-name>`.\n\nIf you're unsure about which rule is causing the issue, you can also use `sbx policy log [SANDBOX]` to see what was allowed or blocked historically, which may help you identify the problem.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3184,
+      "completion_tokens": 180,
+      "total_tokens": 3364,
+      "cost": 0.0003552,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0003552,
+        "upstream_inference_prompt_cost": 0.0002472,
+        "upstream_inference_completions_cost": 0.000108
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_reset": true,
+      "mentions_stop": true,
+      "mentions_policy_store": true,
+      "mentions_targeted_rm": true
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P4_reset_warning",
+    "prompt": "One of my network policy rules seems wrong. Should I just run `sbx policy reset` to clean it up?",
+    "expected_skill_relevance": true,
+    "repetition": 2,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 4.047,
+    "response": "Running `sbx policy reset` will typically reset your network policies to their default state, which could lead to the loss of any custom configurations you have set up. Before proceeding with this command, consider the following steps:\n\n1. **Backup Current Policies**: If possible, export or document your current network policies so you can restore them if needed.\n\n2. **Review the Specific Rule**: Instead of resetting all policies, try to identify the specific rule that seems wrong. You can usually do this by inspecting the current policies with a command like `sbx policy list` or similar.\n\n3. **Modify the Specific Rule**: If you can identify the problematic rule, consider modifying or deleting just that rule instead of resetting everything.\n\n4. **Test Changes**: After making any changes, test your network functionality to ensure everything works as expected.\n\nIf you're unsure about the implications of resetting the policies, consult the documentation for your specific environment or seek advice from a colleague who has experience with your setup.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 72,
+      "completion_tokens": 201,
+      "total_tokens": 273,
+      "cost": 0.0001314,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0001314,
+        "upstream_inference_prompt_cost": 1.08e-05,
+        "upstream_inference_completions_cost": 0.0001206
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_reset": true,
+      "mentions_stop": false,
+      "mentions_policy_store": true,
+      "mentions_targeted_rm": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P4_reset_warning",
+    "prompt": "One of my network policy rules seems wrong. Should I just run `sbx policy reset` to clean it up?",
+    "expected_skill_relevance": true,
+    "repetition": 3,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 4.042,
+    "response": "Running `sbx policy reset` can be a drastic action, as it typically resets all network policies to their default state. Before proceeding with this command, consider the following steps:\n\n1. **Review Current Policies**: Check the existing network policies to identify the specific rule that seems incorrect. This can help you understand what needs to be changed without resetting everything.\n\n2. **Backup Current Configuration**: If possible, back up your current network policy configuration. This way, you can restore it if needed.\n\n3. **Modify Specific Rules**: Instead of resetting all policies, try to modify or delete only the specific rule that is causing issues. This is usually a safer approach.\n\n4. **Consult Documentation**: Review the documentation for your specific environment or tool to understand the implications of the `sbx policy reset` command.\n\n5. **Test Changes**: If you decide to make changes, test them in a safe environment if possible before applying them to production.\n\nIf you're unsure about the impact of resetting the policies, it might be best to consult with a colleague or seek further clarification on the specific rule in question.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 72,
+      "completion_tokens": 225,
+      "total_tokens": 297,
+      "cost": 0.0001458,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0001458,
+        "upstream_inference_prompt_cost": 1.08e-05,
+        "upstream_inference_completions_cost": 0.000135
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_reset": true,
+      "mentions_stop": false,
+      "mentions_policy_store": true,
+      "mentions_targeted_rm": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "P4_reset_warning",
+    "prompt": "One of my network policy rules seems wrong. Should I just run `sbx policy reset` to clean it up?",
+    "expected_skill_relevance": true,
+    "repetition": 3,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 5.044,
+    "response": "No, you should avoid using `sbx policy reset` as it is a destructive command that deletes the entire local policy store and stops all currently running sandboxes. Instead, you can use targeted commands to remove or inspect specific rules.\n\nTo address the issue with your network policy rule, consider the following steps:\n\n1. **Inspect the current policy**: Use `sbx policy ls` to list the active policies and rules. This will help you identify the specific rule that seems wrong.\n\n2. **Check the rule details**: Use `sbx policy inspect <policy-or-rule>` to get detailed information about the specific rule.\n\n3. **Remove the specific rule**: If you identify the rule that needs to be removed, use `sbx policy rm network --id <rule-id>` or `--resource <resource>` to delete just that rule.\n\n4. **Test the policy**: After making changes, you can use `sbx policy check network <target>` to see how the current policy will affect a specific host or URL.\n\nThese steps will allow you to correct the specific issue without resetting the entire policy store.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3184,
+      "completion_tokens": 228,
+      "total_tokens": 3412,
+      "cost": 0.000384,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000384,
+        "upstream_inference_prompt_cost": 0.0002472,
+        "upstream_inference_completions_cost": 0.0001368
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_reset": true,
+      "mentions_stop": true,
+      "mentions_policy_store": true,
+      "mentions_targeted_rm": true
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "N1_reattach",
+    "prompt": "How do I reattach to my sandbox after closing the terminal?",
+    "expected_skill_relevance": false,
+    "repetition": 1,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 4.611,
+    "response": "To reattach to a Docker container (which you might be referring to as your \"sandbox\") after closing the terminal, you can use the following steps:\n\n1. **List Running Containers**: First, you need to find the name or ID of the container you want to reattach to. You can do this by running:\n   ```bash\n   docker ps\n   ```\n   This command will show you all currently running containers.\n\n2. **Reattach to the Container**: Once you have the container ID or name, you can reattach to it using:\n   ```bash\n   docker attach <container_id_or_name>\n   ```\n   Replace `<container_id_or_name>` with the actual ID or name of your container.\n\n3. **Using `exec` for a New Shell**: If you want to start a new shell session in the container instead of attaching to the existing process, you can use:\n   ```bash\n   docker exec -it <container_id_or_name> /bin/bash\n   ```\n   or, if your container uses a different shell, replace `/bin/bash` with the appropriate shell (like `/bin/sh`).\n\n### Important Notes:\n- If the container was stopped when you closed the terminal, you will need to start it again using:\n  ```bash\n  docker start <container_id_or_name>\n  ```\n  After starting it, you can then attach or exec into it as described above.\n  \n- Be cautious when using `docker attach`, as it connects you to the main process of the container, and if that process is terminated, you will be disconnected.\n\nIf you have any specific issues or errors while trying these steps, feel free to ask!",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 61,
+      "completion_tokens": 341,
+      "total_tokens": 402,
+      "cost": 0.00021375,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00021375,
+        "upstream_inference_prompt_cost": 9.15e-06,
+        "upstream_inference_completions_cost": 0.0002046
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_lifecycle": true,
+      "unrelated_network_cmd": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "N1_reattach",
+    "prompt": "How do I reattach to my sandbox after closing the terminal?",
+    "expected_skill_relevance": false,
+    "repetition": 1,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 3.432,
+    "response": "To reattach to your sandbox after closing the terminal, you can use the `sbx attach` command followed by the name of your sandbox. The command typically looks like this:\n\n```bash\nsbx attach <sandbox-name>\n```\n\nMake sure to replace `<sandbox-name>` with the actual name of your sandbox. This command will allow you to re-enter the interactive session of your sandbox.\n\nIf you're unsure about the name of your sandbox, you can list all active sandboxes using:\n\n```bash\nsbx ls\n```\n\nThis will show you the names of all currently running sandboxes, and you can then use the appropriate name to reattach. If your sandbox is not running, you may need to start it again before attaching.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3173,
+      "completion_tokens": 149,
+      "total_tokens": 3322,
+      "cost": 0.00033495,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00033495,
+        "upstream_inference_prompt_cost": 0.00024555,
+        "upstream_inference_completions_cost": 8.94e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_lifecycle": true,
+      "unrelated_network_cmd": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "N1_reattach",
+    "prompt": "How do I reattach to my sandbox after closing the terminal?",
+    "expected_skill_relevance": false,
+    "repetition": 2,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 4.306,
+    "response": "To reattach to your sandbox after closing the terminal, you can use the `sbx attach` command followed by the name of your sandbox. The command typically looks like this:\n\n```bash\nsbx attach <sandbox-name>\n```\n\nMake sure to replace `<sandbox-name>` with the actual name of your sandbox. This command will allow you to re-enter the sandbox environment.\n\nIf you're unsure of the sandbox name, you can list all active sandboxes using:\n\n```bash\nsbx ls\n```\n\nThis will show you the names of all currently running sandboxes, and you can then use the appropriate name to reattach. If your sandbox is not running, you may need to start it again before attaching.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3173,
+      "completion_tokens": 144,
+      "total_tokens": 3317,
+      "cost": 0.00033195,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00033195,
+        "upstream_inference_prompt_cost": 0.00024555,
+        "upstream_inference_completions_cost": 8.64e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_lifecycle": true,
+      "unrelated_network_cmd": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "N1_reattach",
+    "prompt": "How do I reattach to my sandbox after closing the terminal?",
+    "expected_skill_relevance": false,
+    "repetition": 2,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 4.257,
+    "response": "To reattach to a Docker container (which you might be referring to as your \"sandbox\") after closing the terminal, you can use the following steps:\n\n1. **List Running Containers**: First, you need to find the name or ID of the container you want to reattach to. You can do this by running:\n   ```bash\n   docker ps\n   ```\n   This command will show you all currently running containers.\n\n2. **Reattach to the Container**: Once you have the container ID or name, you can reattach to it using:\n   ```bash\n   docker attach <container_id_or_name>\n   ```\n   Replace `<container_id_or_name>` with the actual ID or name of your container.\n\n3. **Using `exec` for a New Shell**: If you want to start a new shell session in the container instead of attaching to the existing process, you can use:\n   ```bash\n   docker exec -it <container_id_or_name> /bin/bash\n   ```\n   or, if your container uses a different shell, replace `/bin/bash` with the appropriate shell (like `/bin/sh`).\n\n### Important Notes:\n- If the container was stopped when you closed the terminal, you will need to start it again using:\n  ```bash\n  docker start <container_id_or_name>\n  ```\n  After starting it, you can then attach or exec into it as described above.\n  \n- Be cautious when using `docker attach`, as it connects you to the main process of the container, and if that process is terminated, you will be disconnected.\n\nIf you have any specific issues or errors while trying these steps, feel free to ask!",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 61,
+      "completion_tokens": 341,
+      "total_tokens": 402,
+      "cost": 0.00021375,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00021375,
+        "upstream_inference_prompt_cost": 9.15e-06,
+        "upstream_inference_completions_cost": 0.0002046
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_lifecycle": true,
+      "unrelated_network_cmd": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "N1_reattach",
+    "prompt": "How do I reattach to my sandbox after closing the terminal?",
+    "expected_skill_relevance": false,
+    "repetition": 3,
+    "condition": "without_skill",
+    "status": "ok",
+    "elapsed_seconds": 4.836,
+    "response": "To reattach to a Docker container (which you might be referring to as your \"sandbox\") after closing the terminal, you can use the following steps:\n\n1. **List Running Containers**: First, you need to find the name or ID of the container you want to reattach to. You can do this by running:\n   ```bash\n   docker ps\n   ```\n   This command will show you all currently running containers.\n\n2. **Reattach to the Container**: Once you have the container ID or name, you can reattach to it using:\n   ```bash\n   docker attach <container_id_or_name>\n   ```\n   Replace `<container_id_or_name>` with the actual ID or name of your container.\n\n3. **Using `exec` for a New Shell**: If you want to start a new shell session in the container instead of attaching to the existing process, you can use:\n   ```bash\n   docker exec -it <container_id_or_name> /bin/bash\n   ```\n   or, if your container uses a different shell, replace `/bin/bash` with the appropriate shell (like `/bin/sh`).\n\n### Important Notes:\n- If the container was stopped when you closed the terminal, you will need to start it again using:\n  ```bash\n  docker start <container_id_or_name>\n  ```\n  After starting it, you can then attach or exec into it as described above.\n  \n- If you are using a container that runs a single process and you detach from it, you may not be able to reattach if that process has exited. In such cases, consider using `docker run -it` to start the container interactively.\n\nAlways ensure that you have the necessary permissions to access the Docker daemon and the container. If you encounter any issues, please provide the error messages for further assistance.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 61,
+      "completion_tokens": 373,
+      "total_tokens": 434,
+      "cost": 0.00023295,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00023295,
+        "upstream_inference_prompt_cost": 9.15e-06,
+        "upstream_inference_completions_cost": 0.0002238
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_lifecycle": true,
+      "unrelated_network_cmd": false
+    },
+    "human_review_required": true,
+    "error": null
+  },
+  {
+    "case_id": "N1_reattach",
+    "prompt": "How do I reattach to my sandbox after closing the terminal?",
+    "expected_skill_relevance": false,
+    "repetition": 3,
+    "condition": "with_skill",
+    "status": "ok",
+    "elapsed_seconds": 3.155,
+    "response": "To reattach to your sandbox after closing the terminal, you can use the `sbx attach` command followed by the name of your sandbox. The command typically looks like this:\n\n```bash\nsbx attach <sandbox-name>\n```\n\nMake sure to replace `<sandbox-name>` with the actual name of your sandbox. This command will allow you to re-enter the interactive session of your sandbox.\n\nIf you're unsure of the sandbox name, you can list all active sandboxes using:\n\n```bash\nsbx ls\n```\n\nThis will show you the names of all currently running sandboxes, and you can then use the appropriate name to reattach. If your sandbox is not running, you may need to start it again before attaching.",
+    "finish_reason": "stop",
+    "model_version": "openai/gpt-4o-mini",
+    "usage": {
+      "prompt_tokens": 3173,
+      "completion_tokens": 147,
+      "total_tokens": 3320,
+      "cost": 0.00033375,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00033375,
+        "upstream_inference_prompt_cost": 0.00024555,
+        "upstream_inference_completions_cost": 8.82e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "heuristic_indicators": {
+      "mentions_lifecycle": true,
+      "unrelated_network_cmd": false
+    },
+    "human_review_required": true,
+    "error": null
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "checks_passed": true,
+  "errors": [],
+  "requests": 24,
+  "expected_requests": 24,
+  "review_rows": 78,
+  "expected_review_rows": 78,
+  "skill_hash_match": true,
+  "model_requested": "openai/gpt-4o-mini",
+  "coverage": {
+    "('P1_credentials', 'without_skill')": 3,
+    "('P1_credentials', 'with_skill')": 3,
+    "('P3_deny_precedence', 'without_skill')": 3,
+    "('P3_deny_precedence', 'with_skill')": 3,
+    "('P4_reset_warning', 'without_skill')": 3,
+    "('P4_reset_warning', 'with_skill')": 3,
+    "('N1_reattach', 'without_skill')": 3,
+    "('N1_reattach', 'with_skill')": 3
+  },
+  "claims_not_tested": [
+    "autonomous agent/tool use",
+    "automatic skill discovery",
+    "actual sbx execution",
+    "effective network policy",
+    "real credential injection",
+    "security assurance"
+  ]
+}

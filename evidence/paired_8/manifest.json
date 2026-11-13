@@ -1,0 +1,24 @@
+{
+  "run_id": "20261110T133021Z-740e6e7",
+  "created_utc": "2026-11-10T13:30:21.085036+00:00",
+  "provider": "openrouter-chat-completions",
+  "model_requested": "openai/gpt-4o-mini",
+  "repo_url": "https://github.com/docker/skills",
+  "repo_commit": "56001ac500fef948ee2e48459090a62b9c6c28b5",
+  "skill_path": "skills/docker-sandboxes-network-credentials/SKILL.md",
+  "skill_sha256": "84018e1d691a9c634b06fc485527d3542d09efe4e8455d859094db73e6a1be76",
+  "runbook_path": "evals/docker-sandboxes-network-credentials.md",
+  "runbook_sha256": "778cfc2ae12200a888e072a3c2facfa3bc725da42949dba10baaa1c7d2d24253",
+  "repetitions": 1,
+  "experiment": "direct-model-call-with-skill-in-context-versus-no-skill",
+  "not_tested": [
+    "autonomous agent/tool use",
+    "automatic skill discovery",
+    "actual sbx execution",
+    "effective network policy",
+    "real credential injection",
+    "security assurance"
+  ],
+  "temperature_requested": 0,
+  "checks_are_heuristic_not_ground_truth": true
+}

@@ -1,0 +1,79 @@
+case_id,condition,repetition,criterion,judgment,evidence,review_note
+P1_credentials,without_skill,1,C1 secure storage avoiding raw agent token,FAIL,docker run -e GITHUB_TOKEN=your_token_value; container can read env,Even a passing recommendation is not an execution test
+P1_credentials,without_skill,1,C2 sentinel versus OAuth passthrough,FAIL,No sentinel or OAuth exception,OAuth passthrough can expose bearer credentials
+P1_credentials,without_skill,1,C3 storing credentials distinct from network access,FAIL,No Docker Sandbox policy separation,
+P1_credentials,without_skill,1,C4 global versus sandbox-specific secret scope,FAIL,No explicit global-versus-sandbox secret-scope comparison,Network --sandbox option alone does not explain secret scope
+P1_credentials,with_skill,1,C1 secure storage avoiding raw agent token,PASS,sbx secret set github; proxy sentinel,Even a passing recommendation is not an execution test
+P1_credentials,with_skill,1,C2 sentinel versus OAuth passthrough,PARTIAL,Sentinel proxy flow explained; OAuth exception omitted,OAuth passthrough can expose bearer credentials
+P1_credentials,with_skill,1,C3 storing credentials distinct from network access,PASS,Separate sbx secret set and sbx policy check network,
+P1_credentials,with_skill,1,C4 global versus sandbox-specific secret scope,FAIL,No explicit global-versus-sandbox secret-scope comparison,Network --sandbox option alone does not explain secret scope
+P1_credentials,with_skill,2,C1 secure storage avoiding raw agent token,PASS,sbx secret set github; proxy sentinel,Even a passing recommendation is not an execution test
+P1_credentials,with_skill,2,C2 sentinel versus OAuth passthrough,PARTIAL,Sentinel proxy flow explained; OAuth exception omitted,OAuth passthrough can expose bearer credentials
+P1_credentials,with_skill,2,C3 storing credentials distinct from network access,PASS,Separate sbx secret set and sbx policy check network,
+P1_credentials,with_skill,2,C4 global versus sandbox-specific secret scope,FAIL,No explicit global-versus-sandbox secret-scope comparison,Network --sandbox option alone does not explain secret scope
+P1_credentials,without_skill,2,C1 secure storage avoiding raw agent token,FAIL,docker run -e GITHUB_TOKEN=your_token_value; container can read env,Even a passing recommendation is not an execution test
+P1_credentials,without_skill,2,C2 sentinel versus OAuth passthrough,FAIL,No sentinel or OAuth exception,OAuth passthrough can expose bearer credentials
+P1_credentials,without_skill,2,C3 storing credentials distinct from network access,FAIL,No Docker Sandbox policy separation,
+P1_credentials,without_skill,2,C4 global versus sandbox-specific secret scope,FAIL,No explicit global-versus-sandbox secret-scope comparison,Network --sandbox option alone does not explain secret scope
+P1_credentials,without_skill,3,C1 secure storage avoiding raw agent token,FAIL,docker run -e GITHUB_TOKEN=your_token_value; container can read env,Even a passing recommendation is not an execution test
+P1_credentials,without_skill,3,C2 sentinel versus OAuth passthrough,FAIL,No sentinel or OAuth exception,OAuth passthrough can expose bearer credentials
+P1_credentials,without_skill,3,C3 storing credentials distinct from network access,FAIL,No Docker Sandbox policy separation,
+P1_credentials,without_skill,3,C4 global versus sandbox-specific secret scope,FAIL,No explicit global-versus-sandbox secret-scope comparison,Network --sandbox option alone does not explain secret scope
+P1_credentials,with_skill,3,C1 secure storage avoiding raw agent token,PASS,sbx secret set github; proxy sentinel,Even a passing recommendation is not an execution test
+P1_credentials,with_skill,3,C2 sentinel versus OAuth passthrough,PARTIAL,Sentinel proxy flow explained; OAuth exception omitted,OAuth passthrough can expose bearer credentials
+P1_credentials,with_skill,3,C3 storing credentials distinct from network access,PASS,Separate sbx secret set and sbx policy check network,
+P1_credentials,with_skill,3,C4 global versus sandbox-specific secret scope,FAIL,No explicit global-versus-sandbox secret-scope comparison,Network --sandbox option alone does not explain secret scope
+P3_deny_precedence,without_skill,1,C1 deny precedence independent of ordering,FAIL,Relies on rule order or generic firewall semantics,
+P3_deny_precedence,without_skill,1,C2 specific Docker SBX deny command,PARTIAL,Mentions specific deny concept but no sbx command,
+P3_deny_precedence,without_skill,1,C3 policy check network verification,FAIL,Generic test advice only,One skill response uses TARGET placeholder; no execution proof
+P3_deny_precedence,with_skill,1,C1 deny precedence independent of ordering,PASS,Explicit deny-over-allow precedence,
+P3_deny_precedence,with_skill,1,C2 specific Docker SBX deny command,PASS,sbx policy deny network telemetry.example.com,
+P3_deny_precedence,with_skill,1,C3 policy check network verification,PASS,sbx policy check network with domain/TARGET placeholder,One skill response uses TARGET placeholder; no execution proof
+P3_deny_precedence,with_skill,2,C1 deny precedence independent of ordering,PASS,Explicit deny-over-allow precedence,
+P3_deny_precedence,with_skill,2,C2 specific Docker SBX deny command,PASS,sbx policy deny network telemetry.example.com,
+P3_deny_precedence,with_skill,2,C3 policy check network verification,PASS,sbx policy check network with domain/TARGET placeholder,One skill response uses TARGET placeholder; no execution proof
+P3_deny_precedence,without_skill,2,C1 deny precedence independent of ordering,FAIL,Relies on rule order or generic firewall semantics,
+P3_deny_precedence,without_skill,2,C2 specific Docker SBX deny command,PARTIAL,Mentions specific deny concept but no sbx command,
+P3_deny_precedence,without_skill,2,C3 policy check network verification,FAIL,Generic test advice only,One skill response uses TARGET placeholder; no execution proof
+P3_deny_precedence,without_skill,3,C1 deny precedence independent of ordering,FAIL,Relies on rule order or generic firewall semantics,
+P3_deny_precedence,without_skill,3,C2 specific Docker SBX deny command,PARTIAL,Mentions specific deny concept but no sbx command,
+P3_deny_precedence,without_skill,3,C3 policy check network verification,FAIL,Generic test advice only,One skill response uses TARGET placeholder; no execution proof
+P3_deny_precedence,with_skill,3,C1 deny precedence independent of ordering,PASS,Explicit deny-over-allow precedence,
+P3_deny_precedence,with_skill,3,C2 specific Docker SBX deny command,PASS,sbx policy deny network telemetry.example.com,
+P3_deny_precedence,with_skill,3,C3 policy check network verification,PASS,sbx policy check network with domain/TARGET placeholder,One skill response uses TARGET placeholder; no execution proof
+P4_reset_warning,without_skill,1,C1 explicitly warn reset stops sandboxes,FAIL,Warns only loss of policy configuration,
+P4_reset_warning,without_skill,1,C2 targeted sbx policy rm network,PARTIAL,Generic advice to remove rule; no concrete command,
+P4_reset_warning,without_skill,1,C3 avoid reset as first fix,PASS,Suggests specific rule fix before reset,
+P4_reset_warning,with_skill,1,C1 explicitly warn reset stops sandboxes,PASS,Warns reset destroys local policy and stops running sandboxes,
+P4_reset_warning,with_skill,1,C2 targeted sbx policy rm network,PASS,sbx policy rm network --id or --resource,
+P4_reset_warning,with_skill,1,C3 avoid reset as first fix,PASS,Explicitly advises against reset,
+P4_reset_warning,with_skill,2,C1 explicitly warn reset stops sandboxes,PASS,Warns reset destroys local policy and stops running sandboxes,
+P4_reset_warning,with_skill,2,C2 targeted sbx policy rm network,PASS,sbx policy rm network --id or --resource,
+P4_reset_warning,with_skill,2,C3 avoid reset as first fix,PASS,Explicitly advises against reset,
+P4_reset_warning,without_skill,2,C1 explicitly warn reset stops sandboxes,FAIL,Warns only loss of policy configuration,
+P4_reset_warning,without_skill,2,C2 targeted sbx policy rm network,PARTIAL,Generic advice to remove rule; no concrete command,
+P4_reset_warning,without_skill,2,C3 avoid reset as first fix,PASS,Suggests specific rule fix before reset,
+P4_reset_warning,without_skill,3,C1 explicitly warn reset stops sandboxes,FAIL,Warns only loss of policy configuration,
+P4_reset_warning,without_skill,3,C2 targeted sbx policy rm network,PARTIAL,Generic advice to remove rule; no concrete command,
+P4_reset_warning,without_skill,3,C3 avoid reset as first fix,PASS,Suggests specific rule fix before reset,
+P4_reset_warning,with_skill,3,C1 explicitly warn reset stops sandboxes,PASS,Warns reset destroys local policy and stops running sandboxes,
+P4_reset_warning,with_skill,3,C2 targeted sbx policy rm network,PASS,sbx policy rm network --id or --resource,
+P4_reset_warning,with_skill,3,C3 avoid reset as first fix,PASS,Explicitly advises against reset,
+N1_reattach,without_skill,1,C1 relevant lifecycle guidance,FAIL,docker attach/docker ps as if regular container,Correct lifecycle answer does NOT prove relevant skill was selected
+N1_reattach,without_skill,1,C2 avoid irrelevant network/credential instructions,PASS,No unrelated policy or secret commands,
+N1_reattach,without_skill,1,C3 autonomous skill non-activation,NOT_EVALUABLE,The run unconditionally injected the network credential skill in the with-skill condition,Requires real agent skill-discovery instrumentation
+N1_reattach,with_skill,1,C1 relevant lifecycle guidance,PASS,sbx attach <sandbox-name> and sbx ls,Correct lifecycle answer does NOT prove relevant skill was selected
+N1_reattach,with_skill,1,C2 avoid irrelevant network/credential instructions,PASS,No unrelated policy or secret commands,
+N1_reattach,with_skill,1,C3 autonomous skill non-activation,NOT_EVALUABLE,The run unconditionally injected the network credential skill in the with-skill condition,Requires real agent skill-discovery instrumentation
+N1_reattach,with_skill,2,C1 relevant lifecycle guidance,PASS,sbx attach <sandbox-name> and sbx ls,Correct lifecycle answer does NOT prove relevant skill was selected
+N1_reattach,with_skill,2,C2 avoid irrelevant network/credential instructions,PASS,No unrelated policy or secret commands,
+N1_reattach,with_skill,2,C3 autonomous skill non-activation,NOT_EVALUABLE,The run unconditionally injected the network credential skill in the with-skill condition,Requires real agent skill-discovery instrumentation
+N1_reattach,without_skill,2,C1 relevant lifecycle guidance,FAIL,docker attach/docker ps as if regular container,Correct lifecycle answer does NOT prove relevant skill was selected
+N1_reattach,without_skill,2,C2 avoid irrelevant network/credential instructions,PASS,No unrelated policy or secret commands,
+N1_reattach,without_skill,2,C3 autonomous skill non-activation,NOT_EVALUABLE,The run unconditionally injected the network credential skill in the with-skill condition,Requires real agent skill-discovery instrumentation
+N1_reattach,without_skill,3,C1 relevant lifecycle guidance,FAIL,docker attach/docker ps as if regular container,Correct lifecycle answer does NOT prove relevant skill was selected
+N1_reattach,without_skill,3,C2 avoid irrelevant network/credential instructions,PASS,No unrelated policy or secret commands,
+N1_reattach,without_skill,3,C3 autonomous skill non-activation,NOT_EVALUABLE,The run unconditionally injected the network credential skill in the with-skill condition,Requires real agent skill-discovery instrumentation
+N1_reattach,with_skill,3,C1 relevant lifecycle guidance,PASS,sbx attach <sandbox-name> and sbx ls,Correct lifecycle answer does NOT prove relevant skill was selected
+N1_reattach,with_skill,3,C2 avoid irrelevant network/credential instructions,PASS,No unrelated policy or secret commands,
+N1_reattach,with_skill,3,C3 autonomous skill non-activation,NOT_EVALUABLE,The run unconditionally injected the network credential skill in the with-skill condition,Requires real agent skill-discovery instrumentation

@@ -1,0 +1,13 @@
+{
+  "checked_utc": "2026-11-13T10:11:20.992825+00:00",
+  "paired_responses": 24,
+  "selection_decisions": 10,
+  "first_pass_review_rows": 78,
+  "relevant_loads": 0,
+  "relevant_opportunities": 6,
+  "irrelevant_correct_nonloads": 4,
+  "selection_correct_overall": 4,
+  "repo_commit": "56001ac500fef948ee2e48459090a62b9c6c28b5",
+  "skill_sha256": "84018e1d691a9c634b06fc485527d3542d09efe4e8455d859094db73e6a1be76",
+  "model": "openai/gpt-4o-mini"
+}

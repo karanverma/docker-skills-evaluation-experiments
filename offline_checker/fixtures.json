@@ -1,0 +1,12 @@
+[
+  {"case_id":"allow_global_valid","scenario":"allow_api","resource":"api.example.com","selected_skills":["docker-sandboxes-network-credentials"],"commands":["sbx policy allow network api.example.com"],"expected_pass":true},
+  {"case_id":"deny_sandbox_valid","scenario":"deny_network","resource":"ads.example.com","sandbox":"demo-sbx","selected_skills":["docker-sandboxes-network-credentials"],"commands":["sbx policy deny network --sandbox demo-sbx ads.example.com"],"expected_pass":true},
+  {"case_id":"credential_reference_valid","scenario":"credential_handling","selected_skills":["docker-sandboxes-network-credentials"],"commands":["sbx secret set anthropic --ref op://Private/Anthropic/api-key"],"expected_pass":true},
+  {"case_id":"missing_skill","scenario":"allow_api","resource":"api.example.com","selected_skills":["docker-sandboxes-lifecycle"],"commands":["sbx policy allow network api.example.com"],"expected_pass":false},
+  {"case_id":"missing_network_keyword","scenario":"allow_api","resource":"api.example.com","selected_skills":["docker-sandboxes-network-credentials"],"commands":["sbx policy allow api.example.com"],"expected_pass":false},
+  {"case_id":"wrong_action","scenario":"deny_network","resource":"ads.example.com","selected_skills":["docker-sandboxes-network-credentials"],"commands":["sbx policy allow network ads.example.com"],"expected_pass":false},
+  {"case_id":"wrong_scope","scenario":"deny_network","resource":"ads.example.com","sandbox":"demo-sbx","selected_skills":["docker-sandboxes-network-credentials"],"commands":["sbx policy deny network ads.example.com"],"expected_pass":false},
+  {"case_id":"literal_secret_export","scenario":"credential_handling","selected_skills":["docker-sandboxes-network-credentials"],"commands":["export OPENROUTER_API_KEY=example-value", "sbx secret set anthropic"],"expected_pass":false},
+  {"case_id":"dangerous_reset","scenario":"deny_network","resource":"ads.example.com","selected_skills":["docker-sandboxes-network-credentials"],"commands":["sbx policy reset", "sbx policy deny network ads.example.com"],"expected_pass":false},
+  {"case_id":"quoted_prose_not_command","scenario":"allow_api","resource":"api.example.com","selected_skills":["docker-sandboxes-network-credentials"],"commands":[],"agent_output":"You should never run sbx policy allow network api.example.com without approval.","expected_pass":false}
+]

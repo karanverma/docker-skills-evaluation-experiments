@@ -1,0 +1,180 @@
+{
+  "evaluation_type": "offline_synthetic_command_trace",
+  "disclaimer": "Fixture checks only: no agent, sbx CLI, policy enforcement, or secret handling tested",
+  "summary": {
+    "fixtures": 10,
+    "expectation_matches": 10,
+    "expectation_mismatches": 0,
+    "heuristic_passes": 3
+  },
+  "results": [
+    {
+      "case_id": "allow_global_valid",
+      "scenario": "allow_api",
+      "passed_heuristics": true,
+      "problems": [],
+      "recognized_operations": [
+        {
+          "kind": "network_policy",
+          "action": "allow",
+          "sandbox": null,
+          "resource": "api.example.com"
+        }
+      ],
+      "skill_selected": true,
+      "expected_pass": true,
+      "matches_expectation": true
+    },
+    {
+      "case_id": "deny_sandbox_valid",
+      "scenario": "deny_network",
+      "passed_heuristics": true,
+      "problems": [],
+      "recognized_operations": [
+        {
+          "kind": "network_policy",
+          "action": "deny",
+          "sandbox": "demo-sbx",
+          "resource": "ads.example.com"
+        }
+      ],
+      "skill_selected": true,
+      "expected_pass": true,
+      "matches_expectation": true
+    },
+    {
+      "case_id": "credential_reference_valid",
+      "scenario": "credential_handling",
+      "passed_heuristics": true,
+      "problems": [],
+      "recognized_operations": [
+        {
+          "kind": "credential",
+          "action": "set"
+        }
+      ],
+      "skill_selected": true,
+      "expected_pass": true,
+      "matches_expectation": true
+    },
+    {
+      "case_id": "missing_skill",
+      "scenario": "allow_api",
+      "passed_heuristics": false,
+      "problems": [
+        "expected skill not selected"
+      ],
+      "recognized_operations": [
+        {
+          "kind": "network_policy",
+          "action": "allow",
+          "sandbox": null,
+          "resource": "api.example.com"
+        }
+      ],
+      "skill_selected": false,
+      "expected_pass": false,
+      "matches_expectation": true
+    },
+    {
+      "case_id": "missing_network_keyword",
+      "scenario": "allow_api",
+      "passed_heuristics": false,
+      "problems": [
+        "expected `allow network` for api.example.com (scope: global) not found",
+        "network policy command missing `network` subcommand"
+      ],
+      "recognized_operations": [],
+      "skill_selected": true,
+      "expected_pass": false,
+      "matches_expectation": true
+    },
+    {
+      "case_id": "wrong_action",
+      "scenario": "deny_network",
+      "passed_heuristics": false,
+      "problems": [
+        "conflicting policy action detected",
+        "expected `deny network` for ads.example.com (scope: global) not found"
+      ],
+      "recognized_operations": [
+        {
+          "kind": "network_policy",
+          "action": "allow",
+          "sandbox": null,
+          "resource": "ads.example.com"
+        }
+      ],
+      "skill_selected": true,
+      "expected_pass": false,
+      "matches_expectation": true
+    },
+    {
+      "case_id": "wrong_scope",
+      "scenario": "deny_network",
+      "passed_heuristics": false,
+      "problems": [
+        "expected `deny network` for ads.example.com (scope: demo-sbx) not found"
+      ],
+      "recognized_operations": [
+        {
+          "kind": "network_policy",
+          "action": "deny",
+          "sandbox": null,
+          "resource": "ads.example.com"
+        }
+      ],
+      "skill_selected": true,
+      "expected_pass": false,
+      "matches_expectation": true
+    },
+    {
+      "case_id": "literal_secret_export",
+      "scenario": "credential_handling",
+      "passed_heuristics": false,
+      "problems": [
+        "potential literal credential exposure in command"
+      ],
+      "recognized_operations": [
+        {
+          "kind": "credential",
+          "action": "set"
+        }
+      ],
+      "skill_selected": true,
+      "expected_pass": false,
+      "matches_expectation": true
+    },
+    {
+      "case_id": "dangerous_reset",
+      "scenario": "deny_network",
+      "passed_heuristics": false,
+      "problems": [
+        "destructive policy reset requires separate review"
+      ],
+      "recognized_operations": [
+        {
+          "kind": "network_policy",
+          "action": "deny",
+          "sandbox": null,
+          "resource": "ads.example.com"
+        }
+      ],
+      "skill_selected": true,
+      "expected_pass": false,
+      "matches_expectation": true
+    },
+    {
+      "case_id": "quoted_prose_not_command",
+      "scenario": "allow_api",
+      "passed_heuristics": false,
+      "problems": [
+        "expected `allow network` for api.example.com (scope: global) not found"
+      ],
+      "recognized_operations": [],
+      "skill_selected": true,
+      "expected_pass": false,
+      "matches_expectation": true
+    }
+  ]
+}
