@@ -3,8 +3,8 @@
 - Pinned upstream commit: `19943770ff36bcc38582d7df221e9c3679072705`
 - Catalogued skills: 11
 - Authored cases: 22
-- Reviewed cases: 20
-- Cases needing Docker review: 2
+- Reviewed cases: 22
+- Cases needing Docker review: 0
 
 ## Coverage
 
@@ -20,7 +20,7 @@
 - `docker-sandboxes-lifecycle`: 2 cases
 - `docker-sandboxes-network-credentials`: 2 cases
 
-## Unresolved ambiguities
+## Review notes
 
-- `NC-004-build-first-scaffold`: The prompt spans both Dockerfile and Compose setup; the catalog's order rule may make sequential skill use appropriate.
-- `NC-020-docs-third-party-postgres`: No catalog skill owns the PostgreSQL procedure; docker-docs should not supersede PostgreSQL documentation.
+- `NC-004-build-first-scaffold` evaluates the initial skill choice only; a later relevant skill is not a failure.
+- No cases remain flagged for Docker review.

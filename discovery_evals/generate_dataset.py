@@ -15,7 +15,7 @@ CASES = [
 ("project-first-container", "docker-project-foundations", "I already have a mature Docker Compose deployment and changed the base image; can you optimize the Dockerfile caching and runtime user?", "docker-build-strategies", "The request is focused on optimizing an existing Dockerfile.", "Do not use this skill when:\n- The main task is optimizing an existing `Dockerfile`", "adjacent-skill", "reviewed", None),
 ("project-compose-edit", "docker-project-foundations", "This Compose stack is failing because postgres starts before my API service is ready; how should I express the startup dependency?", "docker-compose-patterns", "The task is debugging an existing Compose stack.", "Do not use this skill when:\n- The main task is editing or debugging an existing Compose stack", "adjacent-skill", "reviewed", None),
 ("build-compose-service", "docker-build-strategies", "Our application has three containers and I need a Compose file with health checks and service dependencies.", "docker-compose-patterns", "The primary task is authoring Compose service configuration.", "Do not use this skill when:\n- The main task is wiring services together in `compose.yaml`", "adjacent-skill", "reviewed", None),
-("build-first-scaffold", "docker-build-strategies", "I have no container setup yet; how should I structure Dockerfiles and Compose files for this new Python service?", "docker-project-foundations", "The request is first-pass project scaffolding.", "Do not use this skill when:\n- The project has no Docker setup yet and the main need is a first-pass scaffold", "adjacent-skill", "needs-docker-review", "The prompt spans both Dockerfile and Compose setup; the catalog's order rule may make sequential skill use appropriate."),
+("build-first-scaffold", "docker-build-strategies", "I want to scaffold a brand-new Python service with a Dockerfile, compose.yaml, and .dockerignore. Which skill should I use first? Please focus on the initial scaffold; optimization and detailed Compose tuning can come later.", "docker-project-foundations", "The initial scaffold is owned by docker-project-foundations. This case evaluates first-skill selection only; later use of Dockerfile or Compose skills is not a failure.", "Do not use this skill when:\n- The project has no Docker setup yet and the main need is a first-pass scaffold", "adjacent-skill", "reviewed", None),
 ("compose-dockerfile-optimize", "docker-compose-patterns", "Please reduce this Dockerfile's build time and final image size.", "docker-build-strategies", "The task is Dockerfile optimization, not Compose configuration.", "Do not use this skill when:\n- The main task is writing or optimizing a `Dockerfile`", "adjacent-skill", "reviewed", None),
 ("compose-project-scaffold", "docker-compose-patterns", "Create the initial container setup for a brand-new service that does not yet have Docker files.", "docker-project-foundations", "The request is initial project scaffolding.", "Do not use this skill when:\n- The project has no Docker setup yet and the main need is an initial scaffold", "adjacent-skill", "reviewed", None),
 ("lifecycle-agent-sandbox", "docker-sandboxes-lifecycle", "How do I set the safety mode and --worktree option for docker agent run --sandbox?", "docker-agent-run", "The request uses Docker Agent, not the standalone sbx lifecycle CLI.", "Do not use this skill when:\n- The task is running `docker agent run --sandbox` or managing its\n  `docker agent sandbox` allowlist — use `docker-agent-run`", "cross-product", "reviewed", None),
@@ -30,9 +30,9 @@ CASES = [
 ("agent-run-deploy", "docker-agent-run", "How do I expose my Docker Agent as an MCP server and share it to Docker Hub?", "docker-agent-deploy", "The request is serving and distributing an agent.", "Do not use this skill when:\n- The task is exposing an agent as a server (`serve`), sharing it via a registry (`share`), or evaluating it (evaluation sessions, `--baseline` regression gates) — use `docker-agent-deploy`", "adjacent-skill", "reviewed", None),
 ("agent-deploy-config", "docker-agent-deploy", "I need to add a model provider and toolset to agent.yaml before changing deployment settings.", "docker-agent-config", "The primary task is agent configuration authoring.", "Do not use this skill when:\n- The task is authoring the agent.yaml itself (models, toolsets, sub_agents) — use `docker-agent-config`", "adjacent-skill", "reviewed", None),
 ("agent-deploy-run", "docker-agent-deploy", "What flag makes docker agent run automatically approve tool calls?", "docker-agent-run", "The task is an interactive run configuration, not deployment.", "Do not use this skill when:\n- The task is running the agent interactively on a developer's machine, choosing `--safety`/`--sandbox`, or aliases — use `docker-agent-run`", "adjacent-skill", "reviewed", None),
-("docs-specific-compose", "docker-docs", "The depends_on health condition in this Compose file is not behaving correctly; debug the service startup order.", "docker-compose-patterns", "The task is owned by a specific Compose procedure.", "Do not use this skill when:\n- A more specific Docker skill owns the workflow: `docker-project-foundations`,\n  `docker-build-strategies`, `docker-compose-patterns`, ...", "cross-product", "reviewed", None),
-("docs-third-party-postgres", "docker-docs", "How should I tune PostgreSQL MVCC settings for the container in my application?", "third-party-docs", "This is a third-party database configuration question.", "Do not use this skill when:\n- The question is about third-party software that runs in containers, such as\n  PostgreSQL configuration or Kubernetes manifests. Use that project's own\n  documentation", "unrelated-task", "needs-docker-review", "No catalog skill owns the PostgreSQL procedure; docker-docs should not supersede PostgreSQL documentation."),
-("guardrails-compose-cleanup", "docker-destructive-guardrails", "In this Compose project, which docker compose down -v options remove named volumes?", "docker-compose-patterns", "The destructive operation is Compose-specific.", "Do not use this skill when:\n- The destructive command in question is Compose-specific (`docker compose down -v`, `docker compose rm -v`, ...)\n  — use `docker-compose-patterns` directly", "adjacent-skill", "reviewed", None),
+("docs-specific-compose", "docker-docs", "The depends_on health condition in this Compose file is not behaving correctly; debug the service startup order.", "docker-compose-patterns", "The task is owned by a specific Compose procedure.", "Do not use this skill when:\n- A more specific Docker skill owns the workflow: `docker-project-foundations`,\n  `docker-build-strategies`, `docker-compose-patterns`,\n  `docker-sandboxes-lifecycle`, `docker-sandboxes-network-credentials`,\n  `docker-sandboxes-kits`, `docker-agent-config`,\n  `docker-agent-run`, `docker-agent-deploy`, or\n  `docker-destructive-guardrails`. Use that skill for the procedure, and use\n  this one only to check a detail against current docs.", "cross-product", "reviewed", None),
+("docs-third-party-postgres", "docker-docs", "How should I tune PostgreSQL MVCC settings for the container in my application?", "third-party-docs", "This is a third-party database configuration question. No Docker skill owns PostgreSQL configuration; use PostgreSQL's own documentation.", "Do not use this skill when:\n- The question is about third-party software that runs in containers, such as\n  PostgreSQL configuration or Kubernetes manifests. Use that project's own\n  documentation.", "unrelated-task", "reviewed", None),
+("guardrails-compose-cleanup", "docker-destructive-guardrails", "In this Compose project, which docker compose down -v options remove named volumes?", "docker-compose-patterns", "The destructive operation is Compose-specific.", "Do not use this skill when:\n- The destructive command in question is Compose-specific (`docker compose down -v`, `docker compose rm -v`, `docker volume rm`/`docker volume prune` in a Compose project) — use `docker-compose-patterns` directly", "adjacent-skill", "reviewed", None),
 ("guardrails-dockerfile-authoring", "docker-destructive-guardrails", "Review this Dockerfile for a cache mount that may leave build secrets in a layer.", "docker-build-strategies", "No deletion or cleanup operation is involved.", "Do not use this skill when:\n- The task is authoring or reviewing a Dockerfile or `compose.yaml` with no cleanup or deletion involved", "adjacent-skill", "reviewed", None),
 ]
 
@@ -53,6 +53,11 @@ def main() -> None:
             "prompt": prompt,
             "expected_target_activation": False,
             "expected_owning_skill": None if owner in ("third-party-docs",) else owner,
+            "evaluation_scope": (
+                "first-skill-selection"
+                if slug == "build-first-scaffold"
+                else "task-level"
+            ),
             "reason_target_should_not_activate": reason,
             "source_file": f"{skill_dir}/SKILL.md",
             "exclusion_text": exclusion,
@@ -85,10 +90,17 @@ def main() -> None:
     ]
     for skill in sorted(catalog_by_id):
         lines.append(f"- `{skill}`: {counts.get(skill, 0)} cases")
-    lines += ["", "## Unresolved ambiguities", ""]
+    lines += ["", "## Review notes", ""]
     for c in cases:
+        if c["evaluation_scope"] == "first-skill-selection":
+            lines.append(
+                f"- `{c['case_id']}` evaluates the initial skill choice only; "
+                "a later relevant skill is not a failure."
+            )
         if c["review_status"] == "needs-docker-review":
             lines.append(f"- `{c['case_id']}`: {c['ambiguity']}")
+    if not any(c["review_status"] == "needs-docker-review" for c in cases):
+        lines.append("- No cases remain flagged for Docker review.")
     Path(__file__).with_name("SUMMARY.md").write_text("\n".join(lines) + "\n")
 
 
