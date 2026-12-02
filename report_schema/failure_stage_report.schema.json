@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Docker skill discovery failure-stage report",
+  "type": "object",
+  "required": ["report_id", "version_provenance", "trial", "stage", "stage_status", "review_status", "evidence"],
+  "properties": {
+    "report_id": {"type": "string", "minLength": 1},
+    "version_provenance": {
+      "type": "object",
+      "required": ["upstream_commit", "skill_sha256", "harness", "harness_version", "model", "authentication_mode"],
+      "properties": {
+        "upstream_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "skill_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "harness": {"type": "string"},
+        "harness_version": {"type": ["string", "null"]},
+        "model": {"type": ["string", "null"]},
+        "authentication_mode": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "trial": {
+      "type": "object",
+      "required": ["prompt_id", "trial_id", "prompt", "skill_available_verified", "loading_observed", "loading_method", "fresh_session"],
+      "properties": {
+        "prompt_id": {"type": "string"},
+        "trial_id": {"type": "string"},
+        "prompt": {"type": "string"},
+        "skill_available_verified": {"type": ["boolean", "null"]},
+        "loading_observed": {"type": ["boolean", "null"]},
+        "loading_method": {"type": ["string", "null"]},
+        "fresh_session": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "stage": {"enum": ["not_published", "not_installed", "not_available", "available_but_not_selected", "selected_but_not_loaded", "loaded_but_not_followed", "execution_failed", "verification_failed", "verified_success", "unknown"]},
+    "stage_status": {"enum": ["failure", "unobserved", "not_attempted", "success"]},
+    "review_status": {"enum": ["proposed", "reviewed", "needs-review"]},
+    "outcome": {"type": ["string", "null"]},
+    "error": {"type": ["string", "null"]},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "reference"],
+        "properties": {
+          "kind": {"enum": ["trace", "transcript", "command-output", "screenshot", "file", "url", "other"]},
+          "reference": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

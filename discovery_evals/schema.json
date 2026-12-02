@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Negative skill-discovery evaluation case",
+  "type": "object",
+  "required": [
+    "case_id",
+    "target_skill_id",
+    "prompt",
+    "expected_target_activation",
+    "expected_owning_skill",
+    "reason_target_should_not_activate",
+    "source_file",
+    "exclusion_text",
+    "pinned_upstream_commit",
+    "skill_sha256",
+    "category",
+    "review_status",
+    "ambiguity"
+  ],
+  "properties": {
+    "case_id": {"type": "string", "pattern": "^NC-[0-9]{3}-[a-z0-9-]+$"},
+    "target_skill_id": {"type": "string"},
+    "prompt": {"type": "string", "minLength": 20},
+    "expected_target_activation": {"const": false},
+    "expected_owning_skill": {"type": ["string", "null"]},
+    "reason_target_should_not_activate": {"type": "string", "minLength": 20},
+    "source_file": {"type": "string", "pattern": "^skills/.+/SKILL\\.md$"},
+    "exclusion_text": {"type": "string", "minLength": 20},
+    "pinned_upstream_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "skill_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "category": {"enum": ["adjacent-skill", "cross-product", "format-only", "unrelated-task", "ambiguous-out-of-scope"]},
+    "review_status": {"enum": ["reviewed", "needs-docker-review"]},
+    "ambiguity": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

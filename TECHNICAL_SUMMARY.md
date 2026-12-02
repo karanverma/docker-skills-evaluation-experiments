@@ -6,6 +6,17 @@ Docker's existing structural and distribution checks do not alone show whether a
 
 ## Timeline and methods
 
+### Methodological correction after maintainer review (2026-12-02)
+
+Mohammed found that GPT-4o mini made zero tool calls of any kind in the original ten selection trials and that no forced-call positive control established that the custom tool path worked. Consequently:
+
+- The 0/6 relevant-load result does not establish that Docker Skills is undiscoverable.
+- The 4/4 negative-control non-activations are not meaningful proof of correct selection without a working positive control.
+- The experiment used a custom optional tool, not native Claude Code or Codex skill discovery.
+- Future evaluations must verify skill availability, establish a positive loading control, observe file loading, and distinguish harness failures from model-selection failures.
+
+This correction does not alter or reinterpret the saved experimental data; it narrows the conclusions supported by that data.
+
 1. **Offline deterministic prototype:** Ten hand-written traces (valid/invalid) involving network policy syntax, sandbox scope, and suspicious credential patterns. Five unit tests passed. The checker matched all ten intended labels (three passing fixtures, seven failing fixtures). These are test fixtures, not agent samples.
 2. **Initial provider troubleshooting:** Gemini run attempts failed with HTTP 404 (model unavailable), 401 (invalid key), 503 (capacity) and 429 (quota). Those runs generated **no valid behavioral results**, and are not included in the 24 successful responses. Google Colab was used as an execution environment for subsequent model calls.
 3. **Direct-model pilot:** GPT-4o mini via OpenRouter, same scenario with and without Docker's network/credentials skill text injected into context. First 4 × 2 = 8 successful requests, then a distinct 4 × 2 × 3 = 24 successful repeat-study requests (not 32 independent balanced repetitions). Source revision and SHA-256 were recorded.

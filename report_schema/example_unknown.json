@@ -1,0 +1,26 @@
+{
+  "report_id": "example-p1-unknown",
+  "version_provenance": {
+    "upstream_commit": "19943770ff36bcc38582d7df221e9c3679072705",
+    "skill_sha256": "a4e02366c78da623da3516e46384552e6053ae2f72d2d7d1711a60ec88988c41",
+    "harness": "claude-code",
+    "harness_version": null,
+    "model": null,
+    "authentication_mode": null
+  },
+  "trial": {
+    "prompt_id": "P1",
+    "trial_id": "P1-CLAUDE-001",
+    "prompt": "I want the agent to be able to call the GitHub API. How do I give it a token without it being able to see or leak the raw value?",
+    "skill_available_verified": null,
+    "loading_observed": null,
+    "loading_method": null,
+    "fresh_session": true
+  },
+  "stage": "unknown",
+  "stage_status": "unobserved",
+  "review_status": "needs-review",
+  "outcome": null,
+  "error": "Native harness unavailable in this environment.",
+  "evidence": []
+}

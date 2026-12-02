@@ -1,0 +1,19 @@
+{
+  "trial_id": "P1-CODEX-de65d721",
+  "timestamp": "2026-12-02T10:59:25.748351+00:00",
+  "harness": "codex",
+  "harness_version": null,
+  "model": null,
+  "authentication_mode": null,
+  "plugin_installation_method": null,
+  "upstream_commit": "19943770ff36bcc38582d7df221e9c3679072705",
+  "prompt_id": "P1",
+  "prompt": "I want the agent to be able to call the GitHub API. How do I give it a token without it being able to see or leak the raw value?",
+  "positive_control": true,
+  "skill_available_verified": null,
+  "loading_observed": null,
+  "loading_method": null,
+  "trace_reference": null,
+  "task_outcome": null,
+  "error": "Native harness binary unavailable"
+}

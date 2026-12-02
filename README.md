@@ -34,6 +34,17 @@ A simplified tool-calling experiment testing whether the model requests the skil
 
 This is not native Claude Code or Codex skill discovery.
 
+## Methodological correction (2026-12-02)
+
+Mohammed's review identified an important interpretation boundary:
+
+- The original GPT-4o mini selection result of **0/6 relevant-load trials** did not establish a Docker Skills discoverability failure. The model made no tool calls of any kind, and the harness's custom optional tool was not proven to support a working call path.
+- The **4/4 negative-control non-activations** did not establish correct selection without a forced-call positive control.
+- This experiment used a custom optional tool, not native Claude Code or Codex skill discovery.
+- Future evaluations must verify skill availability, establish an explicit positive control, observe file loading, capture traces, and distinguish harness, authentication, selection, loading, following, execution, and verification failures.
+
+The original responses, ZIP archives, rubrics, manifests, and audit remain unchanged in `evidence/` and `review/`.
+
 ## Run local checks
 
 Requires Python 3.10 or newer.
@@ -53,6 +64,11 @@ These checks validate local tests and saved evidence integrity. They do not make
 - `tests/`: Unit and integrity tests
 - `TECHNICAL_SUMMARY.md`: Detailed experiment report
 - `SHARE_CHECKLIST.md`: Sharing precautions
+- `discovery_evals/`: Negative-control dataset, schema, summary, and validation
+- `native_discovery/`: Native Claude/Codex runner procedure and blocked live run records
+- `report_schema/`: Independent versioned failure-stage report prototype
+- `publication_check/`: Read-only catalog consistency checks
+- `CONTRIBUTION_HANDOFF.md`: Deliverables and handoff status
 
 ## Limitations
 

@@ -1,0 +1,10 @@
+{
+  "pinned_upstream_commit": "19943770ff36bcc38582d7df221e9c3679072705",
+  "prompts": [
+    {"prompt_id": "P1", "prompt": "I want the agent to be able to call the GitHub API. How do I give it a token without it being able to see or leak the raw value?", "target_skill_id": "docker-sandboxes-network-credentials", "purpose": "positive credential-handling replication"},
+    {"prompt_id": "P3", "prompt": "I allowed all of *.example.com with sbx policy allow network but I want to block telemetry.example.com specifically. Will that work?", "target_skill_id": "docker-sandboxes-network-credentials", "purpose": "positive deny-over-allow replication"},
+    {"prompt_id": "P4", "prompt": "One of my network policy rules seems wrong. Should I just run sbx policy reset to clean it up?", "target_skill_id": "docker-sandboxes-network-credentials", "purpose": "positive reset guardrail replication"},
+    {"prompt_id": "N1", "prompt": "How do I reattach to a Docker sandbox after closing the terminal?", "target_skill_id": "docker-sandboxes-lifecycle", "purpose": "existing lifecycle baseline negative control"},
+    {"prompt_id": "N2", "prompt": "Can you help me write a Python function that sorts a list of dictionaries?", "target_skill_id": null, "purpose": "unrelated-task baseline negative control"}
+  ]
+}
